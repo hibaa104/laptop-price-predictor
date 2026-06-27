@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laptop Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Laptop Price Prediction</h1>
+
+    <form action="/predict" method="post">
+
+        <label>RAM (GB)</label>
+        <input type="number" name="ram" required>
+
+        <label>Weight (Kg)</label>
+        <input type="number" step="0.1" name="weight" required>
+
+        <button type="submit">Predict Price</button>
+
+    </form>
+
+    {% if prediction_text %}
+        <h2>{{ prediction_text }}</h2>
+    {% endif %}
+</div>
+
+</body>
+</html>
